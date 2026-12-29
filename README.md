@@ -1,274 +1,66 @@
-# Library Management System (Mini Project)
+# Library Management System
 
-Simple full-stack mini project for a college viva.  
-The system manages **Books**, **Members**, and **Borrowers** with login, issue/return flow, and a dashboard.
+**Track books, members and loans, with a dashboard.** A full-stack college project.
 
-## 1) Project Overview
+`React` `Tailwind CSS` `Node.js` `Express` `Prisma` `SQLite` `JWT`
 
-This project is a practical Library Management System built for a 1-2 week college mini project timeline.  
-It focuses on core operations:
+## Highlights
 
-- User login/register
-- Book catalog management
-- Member management
-- Borrow/return tracking
-- Dashboard summary with borrowing activity chart
+- **Consistent stock:** issuing or returning a book updates the loan and the stock in one database transaction, and marks a book unavailable when none are left.
+- **Checks before a loan:** the book is in stock, and the member does not already have it.
+- **Late fee:** 14 days are free, then ₹2 a day, worked out on return.
+- **Dashboard** with totals and the most borrowed books.
+- **Validated input** with Zod, and bcrypt-hashed passwords.
 
-## 2) Features List
+## Run it
 
-### Main Features
-
-- Total Borrowing Book chart (top borrowed books)
-- Quick buttons
-  - Add Book
-  - Add Member
-  - Add Borrower
-- Library overview
-  - Book gallery/table view
-  - Borrower table view
-- Navigation menu
-  - Dashboard
-  - Books
-  - Members
-  - Borrowers
-
-### Must-Have Functional Features
-
-- Login / Register (JWT auth)
-- Add Book
-- View Books
-- Issue Book
-- Return Book
-- View Issued Books
-
-### Optional Simple Features
-
-- Search books
-- Fine calculation on return
-
-## 3) Simple Architecture
-
-- **Frontend**: React + Tailwind UI, Axios for API calls
-- **Backend**: Express REST APIs (controllers/routes/middleware)
-- **Database**: Prisma ORM with SQLite (easy local setup)
-- **Auth**: JWT token stored in `localStorage`
-
-Flow: `React UI -> Axios -> Express API -> Prisma -> SQLite DB`
-
-## 4) Folder Structure
-
-```text
-Library mangment/
-  backend/
-    prisma/
-      schema.prisma
-      seed.js
-    src/
-      controllers/
-      middleware/
-      routes/
-      validators/
-      app.js
-      server.js
-    .env.example
-    package.json
-  frontend/
-    src/
-      components/
-      pages/
-      lib/
-      store/
-      App.jsx
-      main.jsx
-    .env.example
-    package.json
-  README.md
-```
-
-## 5) Database Design
-
-### Book Table
-
-- `id` (unique)
-- `title`
-- `category`
-- `author`
-- `coverUrl`
-- `total`
-- `amountInStock` (auto updated on issue/return)
-- `price`
-- `status` (`Available` / `Unavailable`, auto updated)
-- `createdAt`
-- `updatedAt`
-
-### Member Table
-
-- `id` (unique)
-- `name`
-- `memberCode` (college/member ID)
-- `address`
-- `phone`
-- `createdAt`
-- `updatedAt`
-
-### Borrower Table (`Transaction`)
-
-- `id`
-- `memberId` (linked to member)
-- `bookId` (linked to book)
-- `note`
-- `issueDate`
-- `returnDate`
-- `createdAt`
-- `updatedAt`
-
-## 6) Backend APIs
-
-Base URL: `http://localhost:4000`
-
-### Auth
-
-- `POST /register`
-- `POST /login`
-
-### Books
-
-- `GET /books`
-- `POST /books`
-
-### Members
-
-- `GET /members`
-- `POST /members`
-
-### Transactions / Borrowers
-
-- `POST /issue`
-- `POST /return`
-- `GET /issued`
-- `GET /borrowers`
-
-### Dashboard
-
-- `GET /dashboard/summary`
-
-## 7) Frontend Pages
-
-- `Login`
-- `Register`
-- `Dashboard`
-- `Books`
-- `Members`
-- `Issue/Return`
-- `Borrowers`
-
-## 8) API Integration
-
-- Axios instance in `frontend/src/lib/api.js`
-- `VITE_API_BASE_URL` from `.env`
-- JWT token attached automatically:
-  - `Authorization: Bearer <token>`
-
-## 9) How To Run
-
-### Backend
+You need Node.js 20 or later.
 
 ```bash
+git clone https://github.com/purvajitpatil/Library-Management-System.git
+cd Library-Management-System
+
 cd backend
 npm install
-copy .env.example .env
+cp .env.example .env          # Windows: copy .env.example .env
 npx prisma generate
-npx prisma migrate dev --name member-book-borrower-update
+npm run db:deploy             # creates the SQLite database
 npm run seed
-npm run dev
-```
+npm run dev                   # http://localhost:4000
 
-Backend runs on `http://localhost:4000`.
-
-### Frontend
-
-```bash
+# second terminal, from the repository root
 cd frontend
 npm install
-copy .env.example .env
-npm run dev
+cp .env.example .env
+npm run dev                   # http://localhost:5173
 ```
 
-Frontend runs on `http://localhost:5173`.
+Demo login after seeding: `admin@college.com` / `password123`.
 
-### Demo Credentials (after seed)
+## API
 
-- `admin@college.com` / `password123`
-- `student1@college.com` / `password123`
-- `student2@college.com` / `password123`
+| Endpoint | Purpose |
+|---|---|
+| `POST /register`, `POST /login` | Account and token |
+| `GET /books?q=`, `POST /books`, `PUT` and `DELETE /books/:id` | Catalogue, with search |
+| `GET /members`, `POST /members`, `PUT` and `DELETE /members/:id` | Members |
+| `POST /issue`, `POST /return` | Lend and take back a book |
+| `GET /issued`, `GET /borrowers` | Open loans, loan history |
+| `GET /dashboard/summary` | Totals and top books |
 
-## 10) Postman API Testing (Basic)
+Send the token as `Authorization: Bearer <token>`.
 
-1. Register user: `POST /register`
-2. Login: `POST /login`
-3. Copy token from login response
-4. Add header for protected routes:
-   - `Authorization: Bearer <token>`
-5. Test:
-   - `POST /books`, `GET /books`
-   - `POST /members`, `GET /members`
-   - `POST /issue`, `POST /return`
-   - `GET /issued`, `GET /borrowers`
-   - `GET /dashboard/summary`
+## Project structure
 
-## Viva Questions and Answers (10)
-
-1. **What problem does this project solve?**  
-   It digitizes library work: book records, member records, and borrowing transactions.
-
-2. **Why React for frontend?**  
-   React provides reusable components and simple page routing for a clean UI.
-
-3. **Why Express for backend?**  
-   Express is lightweight and easy for building REST APIs quickly.
-
-4. **Why Prisma ORM?**  
-   Prisma simplifies database queries and schema management.
-
-5. **Why SQLite for mini project?**  
-   SQLite is easy to set up locally without extra DB server installation.
-
-6. **How is authentication handled?**  
-   Login returns a JWT token, and protected routes verify that token.
-
-7. **How does issue flow work?**  
-   A transaction is created and book stock (`amountInStock`) decreases.
-
-8. **How does return flow work?**  
-   Transaction return date is set and book stock increases.
-
-9. **How is book status auto-managed?**  
-   Status becomes `Unavailable` when stock is 0; otherwise `Available`.
-
-10. **What is MVC here?**  
-   Routes map endpoints, controllers handle business logic, and Prisma models manage DB data.
-
-## Notes
-
-- To switch to PostgreSQL later, update datasource in `backend/prisma/schema.prisma` and set `DATABASE_URL` in `.env`.
-- For better production security, token storage can be moved to httpOnly cookies.
-
-## Database Management (Important)
-
-If you get errors like `column does not exist`:
-
-```bash
-cd backend
-npx prisma generate
-npm run db:deploy
-npm run seed
+```
+backend/prisma            schema, migrations, sample data
+backend/src/controllers   business logic
+backend/src/validators    input rules
+frontend/src/pages        React pages
 ```
 
-If your local DB is heavily mismatched, do a clean rebuild:
+## Limits
 
-```bash
-cd backend
-npm run db:reset
-npm run seed
-```
-
+- Editing and deleting books and members works in the API, but the pages do not offer it yet.
+- No automated tests yet.
+- The login token is kept in `localStorage`; an httpOnly cookie would be safer in production.
