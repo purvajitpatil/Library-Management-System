@@ -4,6 +4,16 @@
 
 `React` `Tailwind CSS` `Node.js` `Express` `Prisma` `SQLite` `JWT`
 
+## Screenshots
+
+![Dashboard with totals and the most borrowed books](screenshots/dashboard.png)
+
+| Books and stock | Issue and return |
+|---|---|
+| ![Books and stock](screenshots/books.png) | ![Issue and return](screenshots/issue-return.png) |
+
+Screens use the demo data from `npm run seed` and four loans made in the app.
+
 ## Highlights
 
 - **Consistent stock:** issuing or returning a book updates the loan and the stock in one database transaction, and marks a book unavailable when none are left.
