@@ -1,6 +1,6 @@
 const express = require("express");
 const { auth } = require("../middleware/auth");
-const { listMembers, createMember } = require("../controllers/member.controller");
+const { listMembers, createMember, updateMember, deleteMember } = require("../controllers/member.controller");
 
 const router = express.Router();
 

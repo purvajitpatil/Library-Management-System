@@ -13,9 +13,9 @@ async function listBooks(req, res, next) {
         where: q
           ? {
               OR: [
-                { title: { contains: q, mode: "insensitive" } },
-                { author: { contains: q, mode: "insensitive" } },
-                { category: { contains: q, mode: "insensitive" } }
+                { title: { contains: q } },
+                { author: { contains: q } },
+                { category: { contains: q } }
               ]
             }
           : undefined,
@@ -27,9 +27,9 @@ async function listBooks(req, res, next) {
         where: q
           ? {
               OR: [
-                { title: { contains: q, mode: "insensitive" } },
-                { author: { contains: q, mode: "insensitive" } },
-                { category: { contains: q, mode: "insensitive" } }
+                { title: { contains: q } },
+                { author: { contains: q } },
+                { category: { contains: q } }
               ]
             }
           : undefined
